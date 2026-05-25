@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrAIner · Sổ tay Hướng dẫn & Bảng AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#C00000; --red-d:#8B0000; --red-l:#FFF0F0; --red-m:#FDECEA;
+  --navy:#1B2E4B; --navy-m:#2D4A6F; --navy-l:#E8EFF8; --navy-ll:#F0F5FA;
+  --gold:#D4A017; --gold-l:#FDF6E3;
+  --ink:#1A1A1A; --ink-60:#5A5A5A; --ink-30:#AAAAAA; --ink-15:#DDDDDD;
+  --cream:#FDFAF5; --warm:#F5F0E8; --warm-d:#EDE6D8; --border:#E2D9CC;
+  --green:#1A5C2F; --green-l:#EBF5EE;
+  --purple:#5C2D91; --purple-l:#F0EAF9;
+  --r:10px; --r-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,0.05),0 4px 16px rgba(0,0,0,0.05);
+  --shadow-lg:0 2px 8px rgba(0,0,0,0.07),0 8px 32px rgba(0,0,0,0.08);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(0.9)}70%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+.a1{animation:fadeUp .5s .05s both} .a2{animation:fadeUp .5s .12s both}
+.a3{animation:fadeUp .5s .18s both} .a4{animation:fadeUp .5s .25s both}
+
+/* ── MASTHEAD ── */
+.mast{
+  background:linear-gradient(135deg,var(--navy) 0%,#243E60 55%,var(--navy-m) 100%);
+  padding:32px 28px 0; position:relative; overflow:hidden;
+}
+.mast::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 70% at 92% 15%,rgba(192,0,0,0.18) 0%,transparent 60%),
+             radial-gradient(ellipse 35% 50% at 8% 85%,rgba(212,160,23,0.10) 0%,transparent 50%);
+  pointer-events:none;
+}
+.mast::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:28px;background:var(--cream);border-radius:20px 20px 0 0;
+}
+.mast-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-bottom:36px;}
+.mast-eyebrow{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.mast-eyebrow::before{content:'';width:18px;height:1px;background:var(--red);}
+.mast-title{font-family:'Fraunces',serif;font-weight:900;font-size:38px;line-height:1.1;color:white;margin-bottom:6px;}
+.mast-title em{font-style:italic;color:var(--gold);}
+.mast-sub{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6;}
+.mast-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;}
+.badge{padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:600;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);}
+.badge.hi{background:var(--red);border-color:var(--red);color:white;}
+
+/* ── TAB NAV ── */
+.tabnav{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.06);}
+.tabnav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:0;align-items:center;}
+.tb{padding:15px 22px;font-size:13px;font-weight:600;color:var(--ink-60);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:all .2s;font-family:'DM Sans',sans-serif;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+.tb:hover{color:var(--ink);}
+.tb.on{color:var(--red);border-bottom-color:var(--red);}
+.tb-sep{width:1px;height:18px;background:var(--border);margin:0 2px;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px;}
+.panel{display:none;padding-top:28px;}
+.panel.on{display:block;}
+
+.sec-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.sec-title em{font-style:italic;color:var(--red);}
+.sec-desc{font-size:13px;color:var(--ink-60);margin-bottom:22px;line-height:1.6;}
+
+/* ══════════════════════════════════
+   PANEL 1 — HƯỚNG DẪN SỬ DỤNG
+══════════════════════════════════ */
+
+/* Hero card */
+.tool-hero{
+  background:white;border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow-lg);margin-bottom:20px;
+}
+.tool-hero-top{
+  background:linear-gradient(90deg,var(--navy) 0%,var(--navy-m) 100%);
+  padding:18px 22px;display:flex;align-items:center;gap:14px;
+}
+.tool-hero-icon{width:48px;height:48px;border-radius:12px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:900;font-size:11px;color:white;flex-shrink:0;box-shadow:0 2px 12px rgba(192,0,0,0.3);}
+.tool-hero-icon em{font-style:italic;font-size:10px;}
+.tool-hero-title{font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:white;margin-bottom:3px;}
+.tool-hero-sub{font-size:12px;color:rgba(255,255,255,0.6);}
+.tool-hero-body{padding:18px 22px;}
+.tool-hero-desc{font-size:13.5px;color:var(--ink-60);line-height:1.7;margin-bottom:14px;}
+.tool-hero-tags{display:flex;gap:7px;flex-wrap:wrap;}
+.hero-tag{padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.hero-tag-r{background:var(--red-m);color:var(--red);border:1px solid rgba(192,0,0,0.2);}
+.hero-tag-n{background:var(--navy-l);color:var(--navy);border:1px solid rgba(27,46,75,0.15);}
+.hero-tag-g{background:var(--gold-l);color:var(--gold);border:1px solid rgba(212,160,23,0.25);}
+
+/* Step by step */
+.guide-grid{display:flex;flex-direction:column;gap:12px;}
+
+.guide-step{
+  background:white;border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:56px 1fr;
+}
+.gs-num{
+  background:var(--warm);border-right:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:3px;padding:14px 8px;
+}
+.gs-n{font-family:'Fraunces',serif;font-weight:900;font-size:22px;color:var(--red);line-height:1;}
+.gs-label{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-30);}
+.gs-body{padding:14px 16px;}
+.gs-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.gs-desc{font-size:12.5px;color:var(--ink-60);line-height:1.65;margin-bottom:10px;}
+.gs-visual{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:10px 14px;
+  font-size:12px;color:var(--ink);line-height:1.6;
+}
+.gs-visual-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-30);margin-bottom:6px;}
+
+/* Special card - chip ⑤ */
+.wizard-highlight{
+  background:white;border:1.5px solid rgba(192,0,0,0.25);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:var(--shadow);margin-top:20px;
+}
+.wh-head{
+  background:linear-gradient(90deg,var(--red-d),var(--red));
+  padding:12px 18px;display:flex;align-items:center;gap:10px;
+}
+.wh-badge{font-size:20px;}
+.wh-title{font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:white;}
+.wh-sub{font-size:11px;color:rgba(255,255,255,0.65);margin-top:2px;}
+.wh-body{padding:14px 18px;}
+.wh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.wh-field{
+  background:var(--cream);border:1.5px solid var(--border);
+  border-radius:var(--r-sm);padding:10px 12px;
+}
+.wh-field-num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:white;margin-bottom:6px;}
+.wh-field-name{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.wh-field-hint{font-size:11px;color:var(--ink-60);line-height:1.4;}
+.wh-field.optional{background:var(--warm);border-style:dashed;}
+.wh-field.optional .wh-field-num{background:var(--ink-30);}
+
+/* Tips */
+.tips-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.tip-item{
+  flex:1;min-width:200px;
+  background:white;border:1.5px solid var(--border);
+  border-radius:var(--r-sm);padding:12px 14px;
+  box-shadow:var(--shadow);
+  border-top:3px solid;
+}
+.tip-icon{font-size:18px;margin-bottom:6px;}
+.tip-title{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.tip-text{font-size:11.5px;color:var(--ink-60);line-height:1.6;}
+
+/* ══════════════════════════════════
+   PANEL 2 — BẢNG AI
+══════════════════════════════════ */
+.ai-note{
+  background:white;border:1.5px solid var(--border);
+  border-radius:var(--r);padding:14px 18px;
+  margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:var(--shadow);
+}
+.ai-note-icon{font-size:22px;flex-shrink:0;}
+.ai-note-title{font-size:13px;font-weight:700;margin-bottom:3px;}
+.ai-note-desc{font-size:12.5px;color:var(--ink-60);line-height:1.6;}
+
+.mx-wrap{overflow-x:auto;border-radius:var(--r);border:1.5px solid var(--border);box-shadow:var(--shadow-lg);}
+.mx{width:100%;border-collapse:collapse;background:white;min-width:880px;}
+.mx thead tr:first-child th{
+  background:var(--navy);color:white;
+  padding:11px 13px;font-size:12px;font-weight:700;
+  text-align:center;border-right:1px solid rgba(255,255,255,0.1);
+  white-space:nowrap;
+}
+.mx thead tr:first-child th:first-child{background:var(--red-d);text-align:left;width:170px;}
+.mx thead tr:nth-child(2) th{
+  background:var(--warm);color:var(--ink-60);
+  padding:7px 13px;font-size:10.5px;font-weight:600;
+  text-align:center;border-right:1px solid var(--border);
+  border-bottom:2px solid var(--border);line-height:1.4;
+}
+.mx thead tr:nth-child(2) th:first-child{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;}
+.mx tbody tr{transition:background .12s;}
+.mx tbody tr:hover{background:#FAFAF7;}
+.mx tbody tr:not(:last-child){border-bottom:1px solid var(--border);}
+.mx tbody td{padding:12px 13px;border-right:1px solid var(--border);vertical-align:top;}
+.mx tbody td:first-child{background:var(--warm);border-right:2px solid var(--border);}
+
+.tl{display:flex;align-items:center;gap:9px;}
+.tl-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.tl-name{font-size:12.5px;font-weight:700;color:var(--ink);}
+.tl-sub{font-size:10px;color:var(--ink-30);margin-top:1px;}
+
+.rc{text-align:center;}
+.stars{font-size:13px;color:var(--gold);display:block;margin-bottom:2px;}
+.rn{font-size:10px;color:var(--ink-60);line-height:1.4;}
+.best{background:rgba(26,92,47,0.04)!important;}
+.best .stars{color:var(--green);}
+.weak{opacity:.65;}
+.weak .stars{color:var(--ink-30);}
+
+/* ══════════════════════════════════
+   PANEL 3 — QUICK REF
+══════════════════════════════════ */
+.qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.qc{background:white;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);}
+.qc-head{padding:11px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.qc-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.qc-ttl{font-size:13.5px;font-weight:700;color:var(--ink);}
+.qc-sub{font-size:11px;color:var(--ink-60);margin-top:2px;}
+.qc-body{padding:13px 15px;}
+
+.cs-table{width:100%;border-collapse:collapse;}
+.cs-table tr{border-bottom:1px solid var(--border);}
+.cs-table tr:last-child{border-bottom:none;}
+.cs-table td{padding:7px 0;vertical-align:top;}
+.cs-key{width:26px;font-family:'DM Mono',monospace;font-weight:500;font-size:13px;color:var(--red);padding-right:7px;}
+.cs-nm{font-size:11.5px;font-weight:700;color:var(--ink);width:90px;}
+.cs-q{font-size:11px;color:var(--ink-60);line-height:1.5;}
+
+.fl-list{display:flex;flex-direction:column;gap:4px;}
+.fl-item{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--border);}
+.fl-item:last-child{border-bottom:none;}
+.fl-n{width:20px;height:20px;border-radius:50%;background:var(--red);color:white;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fl-nm{font-size:12px;font-weight:700;color:var(--ink);flex:1;}
+.fl-tool{font-size:10px;color:var(--ink-60);}
+
+.tip-list{display:flex;flex-direction:column;gap:7px;}
+.tip-row{background:var(--cream);border-left:3px solid var(--red);border-radius:0 5px 5px 0;padding:8px 11px;font-size:11.5px;color:var(--ink-60);line-height:1.6;}
+.tip-row strong{color:var(--ink);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9999;background:var(--navy);color:white;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;transform:translateY(10px) scale(0.96);transition:all .28s cubic-bezier(.34,1.56,.64,1);pointer-events:none;display:flex;align-items:center;gap:6px;}
+.toast.show{opacity:1;transform:translateY(0) scale(1);}
+
+/* ── FOOTER ── */
+.foot{background:var(--navy);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;}
+.foot-brand{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:white;}
+.foot-brand em{font-style:italic;color:var(--gold);}
+.foot-meta{font-size:11px;color:rgba(255,255,255,0.35);}
+
+@media(max-width:760px){
+  .mast-title{font-size:26px;}
+  .mast-badges{display:none;}
+  .qr-grid{grid-template-columns:1fr;}
+  .wh-grid{grid-template-columns:1fr;}
+  .tb span{display:none;}
+  .guide-step{grid-template-columns:1fr;}
+  .gs-num{flex-direction:row;border-right:none;border-bottom:1px solid var(--border);padding:10px 14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="mast a1">
+  <div class="mast-inner">
+    <div>
+      <div class="mast-eyebrow">TrAIner Workshop</div>
+      <div class="mast-title">Sổ tay <em>TrAIner</em><br>Hướng dẫn & Tra cứu AI</div>
+      <div class="mast-sub">Hướng dẫn dùng CO-STAR Builder · Bảng đánh giá 5 công cụ AI · Quick Reference</div>
+    </div>
+    <div class="mast-badges">
+      <div class="badge hi">CO-STAR Builder</div>
+      <div class="badge">ChatGPT</div>
+      <div class="badge">Claude</div>
+      <div class="badge">Gemini</div>
+      <div class="badge">NotebookLM</div>
+      <div class="badge">Gamma.app</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tabnav a2">
+  <div class="tabnav-inner">
+    <button class="tb on" onclick="switchTab('guide',this)">📖 <span>Hướng dẫn sử dụng Builder</span></button>
+    <div class="tb-sep"></div>
+    <button class="tb" onclick="switchTab('matrix',this)">🤖 <span>Bảng đánh giá AI</span></button>
+    <div class="tb-sep"></div>
+    <button class="tb" onclick="switchTab('quickref',this)">📋 <span>Quick Reference</span></button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✓ Đã copy!</div>
+
+<div class="wrap">
+
+<!-- ═══════ PANEL 1: HƯỚNG DẪN ═══════ -->
+<div class="panel on a3" id="panel-guide">
+  <div class="sec-title">Hướng dẫn sử dụng <em>CO-STAR Builder</em></div>
+  <div class="sec-desc">Công cụ tạo Prompt chuyên dụng cho Trainer — từ quy trình thiết kế Workshop 7 bước đến brief hoạt động học</div>
+
+  <!-- Hero -->
+  <div class="tool-hero a3">
+    <div class="tool-hero-top">
+      <div class="tool-hero-icon">Tr<em>AI</em></div>
+      <div>
+        <div class="tool-hero-title">CO-STAR Prompt Builder</div>
+        <div class="tool-hero-sub">Prompt Builder · Workshop Design</div>
+      </div>
+    </div>
+    <div class="tool-hero-body">
+      <div class="tool-hero-desc">
+        Công cụ giúp Trainer tạo Prompt CO-STAR hoàn chỉnh theo đúng 7 bước thiết kế Workshop — chỉ cần chọn bước, chỉnh nội dung trong <code style="background:var(--warm);padding:1px 5px;border-radius:3px;font-size:12px">[ngoặc vuông]</code>, bấm Tạo và copy sang Claude hoặc ChatGPT. Riêng Bước ⑤ có wizard riêng để brief hoạt động học — AI tự thiết kế và chọn loại hoạt động phù hợp.
+      </div>
+      <div class="tool-hero-tags">
+        <span class="hero-tag hero-tag-r">7 bước quy trình</span>
+        <span class="hero-tag hero-tag-n">Prompt mẫu tự động</span>
+        <span class="hero-tag hero-tag-g">Wizard hoạt động học</span>
+        <span class="hero-tag hero-tag-n">Lịch sử 5 prompt</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step by step guide -->
+  <div style="margin-bottom:16px">
+    <div class="sec-title" style="font-size:20px">Cách sử dụng — <em>4 bước</em></div>
+  </div>
+
+  <div class="guide-grid a4">
+
+    <div class="guide-step">
+      <div class="gs-num"><div class="gs-n">1</div><div class="gs-label">Bước</div></div>
+      <div class="gs-body">
+        <div class="gs-title">Chọn loại Prompt — Bấm vào chip</div>
+        <div class="gs-desc">Ở phần <strong>Chọn loại Prompt</strong>, bấm vào bước bạn muốn thực hiện trong quy trình — từ ① Tạo Form TNA đến ⑦ Gamma/NotebookLM. Các chip khác (Role-play, Tài liệu học viên, Tự chọn) nằm ở phần <em>Mục đích khác</em> bên dưới.</div>
+        <div class="gs-visual">
+          <div class="gs-visual-label">Quy trình 7 bước — bấm theo thứ tự</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">
+            <span style="background:var(--red);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">① TNA</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">② Phân tích</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">③ ASK</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">④ Outline</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--red-m);color:var(--red);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid rgba(192,0,0,0.2)">⑤ Hoạt động ★</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">⑥ Slide</span>
+            <span style="color:var(--ink-30);font-size:12px;line-height:26px">›</span>
+            <span style="background:var(--navy-l);color:var(--navy);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">⑦ Gamma/NLM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="gs-num"><div class="gs-n">2</div><div class="gs-label">Bước</div></div>
+      <div class="gs-body">
+        <div class="gs-title">Chỉnh nội dung trong [ngoặc vuông]</div>
+        <div class="gs-desc">Sau khi bấm chip, 6 ô CO-STAR sẽ tự điền prompt mẫu. Bạn chỉ cần <strong>chỉnh những phần trong [ngoặc vuông]</strong> cho phù hợp với đội ngũ và chủ đề Workshop của mình. Không cần gõ lại từ đầu.</div>
+        <div class="gs-visual">
+          <div class="gs-visual-label">Ví dụ — chỉ đổi phần này</div>
+          <div style="font-family:'DM Mono',monospace;font-size:11.5px;line-height:1.7;color:var(--ink-60)">
+            <span style="color:var(--red);font-weight:500">(A)</span> Agency Trainer,
+            <span style="background:#FFEEBA;padding:1px 4px;border-radius:3px;color:var(--ink)"><strong>[3–11 năm KN]</strong></span>,
+            đang phụ trách đào tạo Sale
+            <span style="background:#FFEEBA;padding:1px 4px;border-radius:3px;color:var(--ink)"><strong>[lĩnh vực của bạn]</strong></span>...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="gs-num"><div class="gs-n">3</div><div class="gs-label">Bước</div></div>
+      <div class="gs-body">
+        <div class="gs-title">Bấm "Tạo Prompt CO-STAR"</div>
+        <div class="gs-desc">Bấm nút đỏ <strong>⚡ Tạo Prompt CO-STAR</strong> — prompt hoàn chỉnh hiện ra ở khung bên phải. Phần dưới khung hiện gợi ý <em>"Dùng tốt nhất với: Claude · ChatGPT"</em> tuỳ theo bước đang thực hiện.</div>
+        <div class="gs-visual">
+          <div class="gs-visual-label">Khung output bên phải</div>
+          <div style="font-size:11.5px;color:var(--ink-60);line-height:1.6">
+            <span style="color:var(--red);font-family:'DM Mono',monospace;font-weight:500">(C)</span> nội dung Context...<br>
+            <span style="color:#885500;font-family:'DM Mono',monospace;font-weight:500">(O)</span> nội dung Objective...<br>
+            <span style="color:var(--purple);font-family:'DM Mono',monospace;font-weight:500">(S)</span> ...<br>
+            <span style="color:var(--ink-30);font-size:11px">→ Dùng tốt nhất với: <strong style="color:var(--red)">Claude</strong> · ChatGPT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="gs-num"><div class="gs-n">4</div><div class="gs-label">Bước</div></div>
+      <div class="gs-body">
+        <div class="gs-title">Copy Prompt → Dán vào AI</div>
+        <div class="gs-desc">Bấm <strong>Copy Prompt</strong> ở góc phải khung output — rồi mở Claude hoặc ChatGPT, dán vào ô chat và gửi. Nếu cần prompt dạng thuần text không có màu, bấm <strong>Raw</strong>. Prompt vừa tạo được lưu tự động vào <em>Lịch sử</em> (5 prompt gần nhất).</div>
+        <div class="gs-visual">
+          <div class="gs-visual-label">2 nút copy</div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <span style="background:white;border:1px solid var(--border);padding:5px 14px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--ink-60)">Raw</span>
+            <span style="background:var(--red);color:white;padding:5px 14px;border-radius:6px;font-size:11.5px;font-weight:700">Copy Prompt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Special: Wizard Bước 5 -->
+  <div class="wizard-highlight">
+    <div class="wh-head">
+      <div class="wh-badge">🏃</div>
+      <div>
+        <div class="wh-title">⑤ Bước đặc biệt — Tạo Hoạt động học · Brief Wizard</div>
+        <div class="wh-sub">Khi bấm chip ⑤, thay vì 6 ô CO-STAR thông thường — giao diện chuyển sang Brief Wizard riêng</div>
+      </div>
+    </div>
+    <div class="wh-body">
+      <div style="font-size:13px;color:var(--ink-60);line-height:1.7;margin-bottom:12px">
+        Trainer chỉ cần điền <strong>4 ô brief</strong> — AI tự thiết kế hoạt động học hoàn chỉnh phù hợp, tự chọn loại hoạt động từ 10 loại trong taxonomy, và trả về bảng 5 hàng chuẩn: <strong>Tên · Mục tiêu · Thời lượng & Vật liệu · Quy trình chi tiết · Đúc kết</strong>.
+      </div>
+      <div class="wh-grid">
+        <div class="wh-field">
+          <div class="wh-field-num" style="background:var(--red)">1</div>
+          <div class="wh-field-name">Thông điệp / Mục tiêu</div>
+          <div class="wh-field-hint">Sau hoạt động này, học viên sẽ tự nhận ra / làm được điều gì?</div>
+        </div>
+        <div class="wh-field">
+          <div class="wh-field-num" style="background:var(--navy)">2</div>
+          <div class="wh-field-name">Kiến thức nền / Material</div>
+          <div class="wh-field-hint">Nội dung học viên làm việc với trong hoạt động</div>
+        </div>
+        <div class="wh-field">
+          <div class="wh-field-num" style="background:var(--purple)">3</div>
+          <div class="wh-field-name">Thời lượng</div>
+          <div class="wh-field-hint">Tổng thời gian — ví dụ: 20 phút</div>
+        </div>
+        <div class="wh-field">
+          <div class="wh-field-num" style="background:#E65100">4</div>
+          <div class="wh-field-name">Số học viên</div>
+          <div class="wh-field-hint">Tổng số người trong lớp</div>
+        </div>
+        <div class="wh-field optional" style="grid-column:1/-1">
+          <div class="wh-field-num">5</div>
+          <div class="wh-field-name">Loại hoạt động <span style="font-weight:400;color:var(--ink-30)">(không bắt buộc)</span></div>
+          <div class="wh-field-hint">Để trống → AI tự chọn từ 10 loại phù hợp nhất: Brainstorming · Role Play · Case Study · Gallery Walk · Gamification · Think-Pair-Share · Bus Stop · Brainstorming 6-3-5 · Video Clip · Ráp nối</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <div style="margin-top:22px;margin-bottom:12px">
+    <div class="sec-title" style="font-size:18px">Tips dùng Builder <em>hiệu quả</em></div>
+  </div>
+  <div class="tips-row">
+    <div class="tip-item" style="border-top-color:var(--red)">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-title">Làm theo thứ tự</div>
+      <div class="tip-text">Output của bước trước là input của bước sau. Bước ② cần file TNA từ Bước ①. Bước ④ cần mục tiêu ASK từ Bước ③.</div>
+    </div>
+    <div class="tip-item" style="border-top-color:var(--navy)">
+      <div class="tip-icon">✏️</div>
+      <div class="tip-title">Chỉnh [ngoặc] là đủ</div>
+      <div class="tip-text">Prompt mẫu đã được viết sẵn. Bạn chỉ cần đổi tên đội ngũ, chủ đề Workshop và số năm kinh nghiệm.</div>
+    </div>
+    <div class="tip-item" style="border-top-color:var(--gold)">
+      <div class="tip-icon">💡</div>
+      <div class="tip-title">Hết lượt → đổi tool</div>
+      <div class="tip-text">Nếu Claude báo hết ~20 tin nhắn/ngày, chuyển sang ChatGPT. Kết quả tương đương nhau cho hầu hết các bước.</div>
+    </div>
+    <div class="tip-item" style="border-top-color:var(--green)">
+      <div class="tip-icon">📋</div>
+      <div class="tip-title">Lịch sử 5 prompt</div>
+      <div class="tip-text">5 prompt gần nhất được lưu trong phiên làm việc. Bấm Load để chỉnh lại, không cần tạo từ đầu.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════ PANEL 2: BẢNG AI ═══════ -->
+<div class="panel a3" id="panel-matrix">
+  <div class="sec-title">Bảng đánh giá <em>5 công cụ AI</em></div>
+  <div class="sec-desc">So sánh theo 7 bước trong quy trình thiết kế Workshop · <span style="color:var(--green);font-weight:700">★★★</span> = Mạnh nhất · ★★ = Tốt · <span style="color:var(--ink-30)">★</span> = Không phù hợp</div>
+
+  <div class="ai-note">
+    <div class="ai-note-icon">💡</div>
+    <div>
+      <div class="ai-note-title">Cách đọc bảng</div>
+      <div class="ai-note-desc"><strong>Đọc theo cột</strong> → biết bước nào nên dùng tool nào. <strong>Đọc theo hàng</strong> → biết 1 tool làm được những gì. Ô <strong style="color:var(--green)">xanh lá</strong> = lựa chọn tốt nhất cho bước đó. Nếu hết lượt free — chọn tool có ★★ tiếp theo trong cùng cột.</div>
+    </div>
+  </div>
+
+  <div class="mx-wrap">
+    <table class="mx">
+      <thead>
+        <tr>
+          <th>Công cụ AI</th>
+          <th>① Tạo Form TNA</th>
+          <th>② Phân tích TNA</th>
+          <th>③ Mục tiêu ASK</th>
+          <th>④ Tạo Outline</th>
+          <th>⑤ Hoạt động học</th>
+          <th>⑥ Cấu trúc Slide</th>
+          <th>⑦ Render & Tài liệu</th>
+        </tr>
+        <tr>
+          <th>Use case →</th>
+          <th>Tạo câu hỏi khảo sát</th>
+          <th>Đọc file, tổng hợp insight</th>
+          <th>Viết mục tiêu ASK chuẩn</th>
+          <th>Backward Design</th>
+          <th>Facilitation design</th>
+          <th>Outline → slide list</th>
+          <th>Render đẹp + tài liệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="tl"><div class="tl-icon" style="background:#F0FDF4">🤖</div><div><div class="tl-name">ChatGPT</div><div class="tl-sub">Free / Plus</div></div></div></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Tốt nhất cho form khảo sát thực tế</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Upload file được, phân tích ổn</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Viết mục tiêu tốt, cần prompt rõ</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Outline ổn, ít sâu hơn Claude</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Mạnh ở tình huống thực chiến</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Tạo slide list ổn</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không render được slide</span></td>
+        </tr>
+        <tr>
+          <td><div class="tl"><div class="tl-icon" style="background:#FFF8EC">🧠</div><div><div class="tl-name">Claude</div><div class="tl-sub">Free · ~20 msg/ngày</div></div></div></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Form chất lượng cao</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Phân tích sâu nhất, có căn cứ</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Mạnh nhất cho instructional design</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Backward Design chuẩn, có lý luận</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Facilitation design chi tiết nhất</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Slide list chi tiết, có ghi chú GV</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không render được slide</span></td>
+        </tr>
+        <tr>
+          <td><div class="tl"><div class="tl-icon" style="background:#EEF4FB">✨</div><div><div class="tl-name">Gemini</div><div class="tl-sub">Free · Google Account</div></div></div></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Ổn, link tốt với Google Forms</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Đọc file Google Drive trực tiếp</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Khá tốt, ngắn hơn Claude</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Outline tốt, ít sâu hơn Claude</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Thiết kế hoạt động được</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Ngắn gọn, link Google Slides tốt</span></td>
+          <td class="rc"><span class="stars">★★</span><span class="rn">Tích hợp Google Slides trực tiếp</span></td>
+        </tr>
+        <tr>
+          <td><div class="tl"><div class="tl-icon" style="background:#EBF7EE">📓</div><div><div class="tl-name">NotebookLM</div><div class="tl-sub">Free · Google Account</div></div></div></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp bước này</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Tốt nhất để đọc nhiều file cùng lúc</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Tốt nhất: handout, mindmap, flashcard</span></td>
+        </tr>
+        <tr>
+          <td><div class="tl"><div class="tl-icon" style="background:#F3EEF9">🎨</div><div><div class="tl-name">Gamma.app</div><div class="tl-sub">Free · 400 credits</div></div></div></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Không phù hợp</span></td>
+          <td class="rc weak"><span class="stars">★</span><span class="rn">Nhận text, không tự tạo list</span></td>
+          <td class="rc best"><span class="stars">★★★</span><span class="rn">Tốt nhất để render slide đẹp nhanh</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════ PANEL 3: QUICK REF ═══════ -->
+<div class="panel a3" id="panel-quickref">
+  <div class="sec-title">Quick <em>Reference</em></div>
+  <div class="sec-desc">Tra cứu nhanh trong khi làm việc · CO-STAR · 7 bước · Tips · Backward Design</div>
+  <div class="qr-grid">
+
+    <div class="qc">
+      <div class="qc-head">
+        <div class="qc-ico" style="background:var(--red-l)">⚡</div>
+        <div><div class="qc-ttl">Framework CO-STAR</div><div class="qc-sub">6 thành phần · Câu hỏi gợi ý khi điền</div></div>
+      </div>
+      <div class="qc-body">
+        <table class="cs-table">
+          <tr><td class="cs-key">(C)</td><td class="cs-nm">Context</td><td class="cs-q">Tôi đang ở đâu, dạy ai, bối cảnh thực tế là gì?</td></tr>
+          <tr><td class="cs-key">(O)</td><td class="cs-nm">Objective</td><td class="cs-q">Tôi muốn AI tạo ra thứ gì cụ thể?</td></tr>
+          <tr><td class="cs-key">(S)</td><td class="cs-nm">Style</td><td class="cs-q">Phong cách viết: thực chiến, học thuật, storytelling...?</td></tr>
+          <tr><td class="cs-key">(T)</td><td class="cs-nm">Tone</td><td class="cs-q">Giọng điệu: gần gũi, chuyên nghiệp, năng động...?</td></tr>
+          <tr><td class="cs-key">(A)</td><td class="cs-nm">Audience</td><td class="cs-q">Người học là ai? Kinh nghiệm, đặc điểm, vấn đề?</td></tr>
+          <tr><td class="cs-key">(R)</td><td class="cs-nm">Response</td><td class="cs-q">Output cần format gì? Bao nhiêu phần? Bảng hay gạch đầu dòng?</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="qc">
+      <div class="qc-head">
+        <div class="qc-ico" style="background:var(--navy-l)">🔄</div>
+        <div><div class="qc-ttl">Flow 7 bước thiết kế Workshop</div><div class="qc-sub">Output bước trước = Input bước sau</div></div>
+      </div>
+      <div class="qc-body">
+        <div class="fl-list">
+          <div class="fl-item"><div class="fl-n">1</div><div class="fl-nm">Tạo Form TNA</div><div class="fl-tool">ChatGPT / Claude</div></div>
+          <div class="fl-item"><div class="fl-n">2</div><div class="fl-nm">Phân tích kết quả TNA</div><div class="fl-tool">Claude</div></div>
+          <div class="fl-item"><div class="fl-n" style="background:var(--gold)">3</div><div class="fl-nm">Xác định mục tiêu ASK</div><div class="fl-tool">Claude</div></div>
+          <div class="fl-item"><div class="fl-n">4</div><div class="fl-nm">Tạo Outline Backward Design</div><div class="fl-tool">Claude</div></div>
+          <div class="fl-item"><div class="fl-n" style="background:var(--red)">5</div><div class="fl-nm">Tạo Hoạt động học ★ Wizard</div><div class="fl-tool">Claude / ChatGPT</div></div>
+          <div class="fl-item"><div class="fl-n">6</div><div class="fl-nm">Tạo cấu trúc Slide</div><div class="fl-tool">Claude / Gemini</div></div>
+          <div class="fl-item"><div class="fl-n">7</div><div class="fl-nm">Render Slide & Tài liệu</div><div class="fl-tool">Gamma / NotebookLM</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qc">
+      <div class="qc-head">
+        <div class="qc-ico" style="background:var(--gold-l)">💡</div>
+        <div><div class="qc-ttl">Tips viết Prompt tránh lỗi</div><div class="qc-sub">Lỗi hay gặp & cách khắc phục nhanh</div></div>
+      </div>
+      <div class="qc-body">
+        <div class="tip-list">
+          <div class="tip-row"><strong>Audience quá chung:</strong> "học viên" → "Trainer, 3–5 năm KN, đang đứng lớp chủ đề [tên chủ đề]"</div>
+          <div class="tip-row"><strong>Objective mơ hồ:</strong> "giúp tôi hiểu" → "Tạo form TNA 15 câu chia 4 nhóm, dùng trên Google Form"</div>
+          <div class="tip-row"><strong>Response thiếu format:</strong> luôn chỉ định số phần, số câu hoặc cấu trúc bảng mong muốn</div>
+          <div class="tip-row"><strong>AI quá chung chung:</strong> thêm vào (C) ví dụ thật từ tổ chức của bạn: tên chương trình, tên đội ngũ, tình huống cụ thể</div>
+          <div class="tip-row"><strong>Hết lượt:</strong> Claude ↔ ChatGPT đều được — kết quả tương đương nhau</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qc">
+      <div class="qc-head">
+        <div class="qc-ico" style="background:var(--green-l)">🎯</div>
+        <div><div class="qc-ttl">Backward Design — 3 câu hỏi</div><div class="qc-sub">Hỏi theo thứ tự này trước khi thiết kế</div></div>
+      </div>
+      <div class="qc-body">
+        <div class="tip-list">
+          <div class="tip-row" style="border-left-color:var(--gold)"><strong>① Mục tiêu:</strong> Sau Workshop, học viên làm được gì? — Viết bằng động từ hành động quan sát được, không dùng "hiểu / nắm"</div>
+          <div class="tip-row" style="border-left-color:var(--navy)"><strong>② Bằng chứng:</strong> Làm sao biết họ đạt mục tiêu? — Output cuối buổi là gì?</div>
+          <div class="tip-row" style="border-left-color:var(--green)"><strong>③ Hoạt động:</strong> Trải nghiệm học tập nào tạo ra bằng chứng đó?</div>
+          <div class="tip-row"><strong>Mô hình ASK:</strong> Attitude (tư duy thay đổi) · Skill (kỹ năng làm được) · Knowledge (kiến thức dùng được)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="foot-brand">Tr<em>AI</em>ner · Sổ tay Hướng dẫn & Tra cứu AI</div>
+  <div class="foot-meta">TrAIner Workshop · CO-STAR Builder · 5 công cụ AI</div>
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  document.getElementById('panel-' + id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
